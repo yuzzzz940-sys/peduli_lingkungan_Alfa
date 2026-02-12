@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warta Lingkungan - Edisi Darurat</title>
+    <style>
+        /* Gaya Dasar Koran */
+        body {
+            background-color: #f4ecd8; /* Warna kertas tua */
+            color: #222;
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.4;
+        }
+
+        .newspaper-container {
+            max-width: 1000px;
+            margin: auto;
+            border: 1px solid #333;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        /* Header Koran */
+        header {
+            text-align: center;
+            border-bottom: 4px double #333;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 50px;
+            font-family: 'Times New Roman', serif;
+            margin: 10px 0;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #333;
+            padding: 5px 0;
+            font-weight: bold;
+            font-variant: small-caps;
+        }
+
+        /* Tata Letak Kolom */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content { grid-template-columns: 1fr; }
+        }
+
+        /* Artikel & Foto Interaktif */
+        article {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .news-image {
+            width: 100%;
+            filter: sepia(0.5) grayscale(0.3); /* Efek foto koran */
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 1px solid #555;
+            margin-bottom: 10px;
+        }
+
+        /* Efek Saat Disentuh/Klik */
+        .news-image:active, .news-image:hover {
+            filter: sepia(0) grayscale(0);
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            font-family: 'Times New Roman', serif;
+            font-size: 28px;
+            margin: 0 0 10px 0;
+            line-height: 1;
+        }
+
+        .headline {
+            grid-column: span 2;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 20px;
+        }
+
+        .caption {
+            font-size: 12px;
+            font-style: italic;
+            color: #444;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            border-top: 1px solid #333;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="newspaper-container">
+    <header>
+        <div class="meta-info">
+            <span>Volume I, No. 001</span>
+            <span>Rabu, 11 Februari 2026</span>
+            <span>Harga: Literasi Lingkungan</span>
+        </div>
+        <h1>WARTA LINGKUNGAN</h1>
+    </header>
+
+    <div class="main-content">
+        <article class="headline">
+            <h2>Gunung Plastik Mengancam Ekosistem Lokal</h2>
+            <img src="udara.jpg" alt="Sampah Plastik" class="news-image">
+            <span class="caption">Dokumentasi: Penumpukan sampah anorganik yang tidak terkelola di area hijau.</span>
+            <p><strong>SUKABUMI</strong> - Tumpukan limbah rumah tangga dan sisa paket belanja daring kian mengkhawatirkan. Fenomena ini menunjukkan rendahnya sistem pengelolaan sampah di tingkat akar rumput. Plastik sekali pakai tampak mendominasi, mengancam kesuburan tanah dan kesehatan warga sekitar.</p>
+        </article>
+
+        <article>
+            <h2>Limbah Cair Cemari Sungai</h2>
+            <img src="air.jpg" alt="Pencemaran Sungai" class="news-image">
+            <span class="caption">Kondisi pinggiran sungai yang mulai dipenuhi endapan sampah.</span>
+            <p>Air sungai yang dulunya jernih kini berubah warna. Sampah yang hanyut di pinggiran dinding penahan air menjadi bukti nyata bahwa sungai masih dianggap sebagai "tempat sampah raksasa" oleh oknum yang tidak bertanggung jawab.</p>
+        </article>
+
+        <article>
+            <h2>Bahaya Pembakaran Terbuka</h2>
+            <img src="tanah.jpg" class="news-image">
+            <span class="caption">Asap hasil pembakaran sampah melepaskan zat dioksin berbahaya ke udara.</span>
+            <p>Upaya instan menghilangkan sampah dengan membakarnya justru menimbulkan masalah baru. Selain polusi udara, praktik ini berisiko memicu kebakaran lahan yang lebih luas di musim kering ini.</p>
+        </article>
+    </div>
+
+    <footer>
+        &copy; 2026 Jurnalisme Alfa Saphan 12 pplg 1 - Lindungi Bumi Kita
+    </footer>
+</div>
+
+<script>
+    // Script sederhana untuk memberi notasi saat foto disentuh
+    const images = document.querySelectorAll('.news-image');
+    images.forEach(img => {
+        img.addEventListener('click', () => {
+            alert("Anda sedang melihat detail bukti pencemaran lingkungan.");
+        });
+    });
+</script>
+
+</body>
+</html>
